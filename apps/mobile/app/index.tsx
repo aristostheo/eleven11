@@ -25,7 +25,11 @@ const RING_SIZE = Math.min(width * 0.8, 320);
 const R = (RING_SIZE - 14) / 2;
 const CIRC = 2 * Math.PI * R;
 
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+// Animated adds native-only props; strip them before rendering an SVG on web.
+const WebSafeCircle = React.forwardRef<React.ElementRef<typeof Circle>, React.ComponentProps<typeof Circle> & { collapsable?: boolean }>(
+  ({ collapsable: _collapsable, ...props }, ref) => <Circle {...props} ref={ref} />
+);
+const AnimatedCircle = Animated.createAnimatedComponent(Platform.OS === "web" ? WebSafeCircle : Circle);
 
 export default function Gate() {
   const deviceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "UTC";
