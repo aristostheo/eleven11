@@ -26,7 +26,11 @@ import { useServerClock } from "../src/utils/useServerClock";
 import { postingWindow, WINDOW_SECONDS } from "../src/utils/time";
 import { emulatorWindowStartMillis } from "../src/utils/emulator";
 
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+// Animated adds native-only props; strip them before rendering an SVG on web.
+const WebSafeCircle = React.forwardRef<React.ElementRef<typeof Circle>, React.ComponentProps<typeof Circle> & { collapsable?: boolean }>(
+  ({ collapsable: _collapsable, ...props }, ref) => <Circle {...props} ref={ref} />
+);
+const AnimatedCircle = Animated.createAnimatedComponent(Platform.OS === "web" ? WebSafeCircle : Circle);
 const MAX_CHARS = 280;
 type CanPostData = { allowed: boolean; reason: string | null; dayKey?: string };
 
