@@ -62,3 +62,6 @@ export async function getIdentityStatus():Promise<IdentityStatus>{return {...use
 const unavailable=async (..._args:unknown[]):Promise<never>=>{throw new Error("Unavailable in offline demo");};
 export const saveAnonymousWishes=unavailable,signInExistingAccount=unavailable,sendAccountRecovery=unavailable,signOutToAnonymous=unavailable,reportWish=unavailable,getModerationReports=unavailable,decideModerationReport=unavailable;
 export const isModerator=async()=>false;
+
+export function subscribeToIdentity(callback: (value: typeof user | null) => void) { callback(user); return () => {}; }
+export const simulateDemoWindow = simulateWindow;
