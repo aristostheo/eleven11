@@ -15,7 +15,7 @@ let photos = new Map<string,string>();
 let samples: Wish[] = [];
 const now = () => Date.now() + offset;
 function seed() {
-  samples = ["I wish for the courage to start something new.", "More time with the people I love.", "A little peace and a fresh start."].map((caption,i)=>({id:"sample-"+i,caption,createdAtMillis:DateTime.fromMillis(now()).startOf("day").plus({hours:1,minutes:i}).toMillis(),media:{type:"none"},reactions:{sparkle:12-i*3,viewerReacted:false}}));
+  samples = ["I wish for the courage to start something new.", "More time with the people I love.", "A little peace and a fresh start."].map((caption,i)=>({id:"sample-"+i,caption,createdAtMillis:DateTime.fromMillis(now()).startOf("day").plus({hours:11,minutes:11,seconds:i*20}).toMillis(),media:{type:"none"},reactions:{sparkle:12-i*3,viewerReacted:false}}));
 }
 seed();
 export function simulateWindow() {
