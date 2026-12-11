@@ -88,7 +88,7 @@ export default function Compose() {
       toValue: 1,
       duration: 600,
       easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
     }).start();
     const loop = Animated.loop(
       Animated.sequence([
@@ -231,8 +231,8 @@ export default function Compose() {
   const over = remaining < 0;
 
   const pickImage = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (perm.status !== "granted") {
+    const perm = Platform.OS === "web" ? null : await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (perm && perm.status !== "granted") {
       Alert.alert(
         "Permission needed",
         "Allow photo access to attach an image."
