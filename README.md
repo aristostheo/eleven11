@@ -1,10 +1,12 @@
 # Eleven11 — Make a wish at 11:11
 
+**[Try the live interactive demo](https://aristostheo.github.io/eleven11/)** — original app screens, fictional data, no account required.
+
 A mobile social journaling app built with React Native, Expo, TypeScript and Firebase. Capture a private wish or share anonymously during a 90-second window at 11:11 AM or PM.
 
 ## Explore the project
 
-- **Interactive web demo (development preview):** run the original Expo screens with an isolated offline backend using the commands below. Public hosting is not yet verified.
+- **Interactive web demo (development preview):** run the original Expo screens with an isolated offline backend using the commands below. Hosted on GitHub Pages; deployment succeeded.
 - [Project status and limitations](docs/PROJECT_STATUS.md)
 - [Production deployment runbook](docs/V06_LIVE_CUTOVER.md)
 
@@ -50,7 +52,7 @@ npm ci
 npm run web -- --clear
 ```
 
-Open the localhost URL printed by Expo. Select **Simulate 11:11**, compose a wish, browse the feed and journal, and reset the demo to try again. Browser data is fictional or session-local; real accounts, notifications and moderation are not supported. Browser compatibility and deployment are still being validated.
+Open the localhost URL printed by Expo. Select **Simulate 11:11**, compose a wish, browse the feed and journal, and reset the demo to try again. Browser data is fictional or session-local; real accounts, notifications and moderation are not supported. Local browser functionality and production deployment have passed; public URL smoke testing is recommended.
 
 ## Development status
 
