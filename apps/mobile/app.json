@@ -10,6 +10,12 @@
       "expo-localization",
       "expo-status-bar",
       "expo-notifications"
-    ]
+    ],
+    "web": {
+      "output": "single"
+    },
+    "experiments": {
+      "baseUrl": "/eleven11"
+    }
   }
 }
