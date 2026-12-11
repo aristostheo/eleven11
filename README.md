@@ -1,4 +1,52 @@
-# 11:11 — Time-Gated Wishes
+# Eleven11 — Make a wish at 11:11
+
+A mobile social journaling app built with React Native, Expo, TypeScript and Firebase. Capture a private wish or share anonymously during a 90-second window at 11:11 AM or PM.
+
+## Explore the project
+
+- [Interactive browser prototype](demo/index.html) — source for an isolated, fictional-data demo; download and open the HTML file locally.
+- [Project status and limitations](docs/PROJECT_STATUS.md)
+- [Production deployment runbook](docs/V06_LIVE_CUTOVER.md)
+
+## What you can do
+
+- View the clock and countdown to the posting window.
+- Write a wish, optionally attach a photo, and choose private or anonymous sharing.
+- Browse shared wishes, react, and keep a personal journal.
+- Save an anonymous identity with email/password recovery and configure reminders.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A[Expo mobile client] --> B[Firebase Auth]
+  A --> C[Callable Cloud Functions]
+  C --> D[Firestore transactions and daily claims]
+  C --> E[Cloud Storage]
+  A --> F[Device-local reminders]
+```
+
+The backend enforces posting windows and daily limits using the server-saved timezone. The browser prototype is deliberately separate from this backend and does not demonstrate production security.
+
+## Run locally
+
+For the mobile app, install Git, Node 22.13+ and a compatible Expo Go version.
+
+```bash
+git clone https://github.com/aristostheo/eleven11.git
+cd eleven11/apps/mobile
+npm ci
+npx expo start --go --clear
+```
+
+Scan the QR code on your phone. **Important:** the existing mobile client targets the author's Firebase project by default. Do not treat it as an isolated sandbox; full functionality depends on backend deployment status. Use the browser prototype for safe experimentation.
+
+## Development status
+
+This is a portfolio project under development, not a verified public production release. See the project status document for deployment gaps and native-device checks.
+
+## Detailed developer and operational guide
+
 
 Expo Router / React Native app with Firebase anonymous authentication and optional
 email/password recovery, photo uploads, and callable Cloud Functions. Posting opens
