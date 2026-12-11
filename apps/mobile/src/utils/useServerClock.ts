@@ -42,5 +42,13 @@ export function useServerClock() {
 
   const serverNow = useCallback(() => clock && Date.now() - clock.syncedAt <= 120_000
     ? Date.now() + clock.offset : null, [clock]);
-  return { serverNow };
+  const resync = useCallback(async () => {
+    const before = Date.now();
+    const millis = await getServerTime();
+    const after = Date.now();
+    const next = { offset: millis - (before + after) / 2, syncedAt: after };
+    cachedClock = next;
+    setClock(next);
+  }, []);
+  return { serverNow, resync };
 }
