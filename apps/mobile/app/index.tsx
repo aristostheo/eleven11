@@ -7,6 +7,7 @@ import {
   Dimensions,
   Animated,
   Easing,
+  Platform,
 } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { DateTime } from "luxon";
@@ -16,8 +17,7 @@ import Svg, { Circle } from "react-native-svg";
 import { postingWindow, WINDOW_SECONDS } from "../src/utils/time";
 import { useServerClock } from "../src/utils/useServerClock";
 import { emulatorWindowStartMillis } from "../src/utils/emulator";
-import { auth, initializePostingProfile } from "../src/lib/firebase";
-import { onAuthStateChanged } from "firebase/auth";
+import { initializePostingProfile, subscribeToIdentity, simulateDemoWindow } from "../src/lib/firebase";
 
 type GateState = "checking" | "locked" | "open";
 const { width } = Dimensions.get("window");
@@ -30,7 +30,7 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 export default function Gate() {
   const deviceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "UTC";
   const [tzId, setTzId] = useState(deviceTimezone);
-  const { serverNow } = useServerClock();
+  const { serverNow, resync } = useServerClock();
   const [state, setState] = useState<GateState>("checking");
   const [countdownStr, setCountdownStr] = useState("—");
   const [nowStr, setNowStr] = useState("");
@@ -48,7 +48,7 @@ export default function Gate() {
     void refreshPostingTimezone();
   }, [refreshPostingTimezone]));
 
-  useEffect(() => onAuthStateChanged(auth, (user) => {
+  useEffect(() => subscribeToIdentity((user) => {
     if (user) void refreshPostingTimezone();
   }), [refreshPostingTimezone]);
 
@@ -340,7 +340,10 @@ export default function Gate() {
             : "We’ll unlock right at 11:11"}
         </Text>
       </View>
-      {__DEV__ && (
+      {Platform.OS === "web" && (
+        <Pressable onPress={() => { simulateDemoWindow(); void resync(); }} style={{ position: "absolute", top: 16, alignSelf: "center", backgroundColor: "white", padding: 10, borderRadius: 12 }}><Text style={{color:"#0a0814",fontWeight:"700"}}>Demo · Simulate 11:11</Text></Pressable>
+      )}
+      {__DEV__ && Platform.OS !== "web" && (
         <Pressable
           onPress={() => router.push("/compose")}
           style={{
