@@ -286,3 +286,7 @@ export async function isModerator(): Promise<boolean> {
   const token = await user.getIdTokenResult();
   return token.claims.admin === true;
 }
+
+export { onAuthStateChanged } from "firebase/auth";
+export function subscribeToIdentity(callback: (user: User | null) => void) { return require("firebase/auth").onAuthStateChanged(auth, callback) as () => void; }
+export function simulateDemoWindow() { /* Native app never simulates the production clock. */ }
