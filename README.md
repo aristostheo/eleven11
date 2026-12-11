@@ -4,7 +4,7 @@ A mobile social journaling app built with React Native, Expo, TypeScript and Fir
 
 ## Explore the project
 
-- [Interactive browser prototype](demo/index.html) — source for an isolated, fictional-data demo; download and open the HTML file locally.
+- **Interactive web demo (development preview):** run the original Expo screens with an isolated offline backend using the commands below. Public hosting is not yet verified.
 - [Project status and limitations](docs/PROJECT_STATUS.md)
 - [Production deployment runbook](docs/V06_LIVE_CUTOVER.md)
 
@@ -26,7 +26,7 @@ flowchart TD
   A --> F[Device-local reminders]
 ```
 
-The backend enforces posting windows and daily limits using the server-saved timezone. The browser prototype is deliberately separate from this backend and does not demonstrate production security.
+The backend enforces posting windows and daily limits using the server-saved timezone. The browser demo reuses the original Expo screens with a separate in-memory backend adapter. It does not demonstrate production security.
 
 ## Run locally
 
@@ -39,7 +39,18 @@ npm ci
 npx expo start --go --clear
 ```
 
-Scan the QR code on your phone. **Important:** the existing mobile client targets the author's Firebase project by default. Do not treat it as an isolated sandbox; full functionality depends on backend deployment status. Use the browser prototype for safe experimentation.
+Scan the QR code on your phone. **Important:** the existing mobile client targets the author's Firebase project by default. Do not treat it as an isolated sandbox; full functionality depends on backend deployment status. Use the browser demo for safe experimentation.
+
+### Offline web demo
+
+From `apps/mobile`, run:
+
+```bash
+npm ci
+npm run web -- --clear
+```
+
+Open the localhost URL printed by Expo. Select **Simulate 11:11**, compose a wish, browse the feed and journal, and reset the demo to try again. Browser data is fictional or session-local; real accounts, notifications and moderation are not supported. Browser compatibility and deployment are still being validated.
 
 ## Development status
 
