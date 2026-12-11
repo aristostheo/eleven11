@@ -127,7 +127,7 @@ export default function Gate() {
   }, [tzId, serverNow]);
 
   useEffect(() => {
-    if (state === "open")
+    if (state === "open" && Platform.OS !== "web")
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   }, [state]);
 
@@ -306,7 +306,7 @@ export default function Gate() {
           >
             <Pressable
               onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                 router.push("/compose");
               }}
               style={{
