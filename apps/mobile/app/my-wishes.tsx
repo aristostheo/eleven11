@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Image, Pressable, RefreshControl, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, Platform, Pressable, RefreshControl, Text, View } from "react-native";
 import { router } from "expo-router";
 import { DateTime } from "luxon";
 import { getMyWishes, getPrivatePhotoDataUrl, getSharedPhotoDataUrl } from "../src/lib/firebase";
@@ -67,7 +67,7 @@ export default function MyWishes() {
         ListHeaderComponent={<View style={{ gap: 8, marginBottom: 8 }}>
           <Pressable onPress={() => router.back()} hitSlop={12}><Text style={{ color: "rgba(255,255,255,0.8)", fontSize: 16 }}>← Back</Text></Pressable>
           <Text style={{ color: "white", fontSize: 30, fontWeight: "800" }}>My wishes</Text>
-          <Text style={{ color: "rgba(255,255,255,0.68)" }}>Saved with this Firebase identity. Account recovery is not available yet.</Text>
+          <Text style={{ color: "rgba(255,255,255,0.68)" }}>{Platform.OS === "web" ? "Saved in this demo session only. Resetting clears your wishes." : "Saved with this Firebase identity. Account recovery is not available yet."}</Text>
         </View>}
         renderItem={({ item }) => <JournalCard wish={item} />}
         ListEmptyComponent={loading ? <Loading /> : error ? <State message="We couldn’t load your wishes." action="Try again" onPress={() => void refresh()} /> : <State message="You haven’t made a wish yet." action="Refresh" onPress={() => void refresh()} />}

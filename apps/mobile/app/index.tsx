@@ -7,6 +7,7 @@ import {
   Dimensions,
   Animated,
   Easing,
+  Platform,
 } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { DateTime } from "luxon";
@@ -16,8 +17,7 @@ import Svg, { Circle } from "react-native-svg";
 import { postingWindow, WINDOW_SECONDS } from "../src/utils/time";
 import { useServerClock } from "../src/utils/useServerClock";
 import { emulatorWindowStartMillis } from "../src/utils/emulator";
-import { auth, initializePostingProfile } from "../src/lib/firebase";
-import { onAuthStateChanged } from "firebase/auth";
+import { initializePostingProfile, subscribeToIdentity, simulateDemoWindow } from "../src/lib/firebase";
 
 type GateState = "checking" | "locked" | "open";
 const { width } = Dimensions.get("window");
@@ -25,12 +25,16 @@ const RING_SIZE = Math.min(width * 0.8, 320);
 const R = (RING_SIZE - 14) / 2;
 const CIRC = 2 * Math.PI * R;
 
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+// Animated adds native-only props; strip them before rendering an SVG on web.
+const WebSafeCircle = React.forwardRef<React.ElementRef<typeof Circle>, React.ComponentProps<typeof Circle> & { collapsable?: boolean }>(
+  ({ collapsable: _collapsable, ...props }, ref) => <Circle {...props} ref={ref} />
+);
+const AnimatedCircle = Animated.createAnimatedComponent(Platform.OS === "web" ? WebSafeCircle : Circle);
 
 export default function Gate() {
   const deviceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "UTC";
   const [tzId, setTzId] = useState(deviceTimezone);
-  const { serverNow } = useServerClock();
+  const { serverNow, resync } = useServerClock();
   const [state, setState] = useState<GateState>("checking");
   const [countdownStr, setCountdownStr] = useState("—");
   const [nowStr, setNowStr] = useState("");
@@ -48,7 +52,7 @@ export default function Gate() {
     void refreshPostingTimezone();
   }, [refreshPostingTimezone]));
 
-  useEffect(() => onAuthStateChanged(auth, (user) => {
+  useEffect(() => subscribeToIdentity((user) => {
     if (user) void refreshPostingTimezone();
   }), [refreshPostingTimezone]);
 
@@ -127,7 +131,7 @@ export default function Gate() {
   }, [tzId, serverNow]);
 
   useEffect(() => {
-    if (state === "open")
+    if (state === "open" && Platform.OS !== "web")
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   }, [state]);
 
@@ -306,7 +310,7 @@ export default function Gate() {
           >
             <Pressable
               onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                 router.push("/compose");
               }}
               style={{
@@ -340,7 +344,10 @@ export default function Gate() {
             : "We’ll unlock right at 11:11"}
         </Text>
       </View>
-      {__DEV__ && (
+      {Platform.OS === "web" && (
+        <Pressable onPress={() => { simulateDemoWindow(); void resync(); }} style={{ position: "absolute", top: 16, alignSelf: "center", backgroundColor: "white", padding: 10, borderRadius: 12 }}><Text style={{color:"#0a0814",fontWeight:"700"}}>Demo · Simulate 11:11</Text></Pressable>
+      )}
+      {__DEV__ && Platform.OS !== "web" && (
         <Pressable
           onPress={() => router.push("/compose")}
           style={{
