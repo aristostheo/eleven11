@@ -1,5 +1,18 @@
 # Eleven11 — Make a wish at 11:11
 
+## Application screenshots
+
+<p align="center">
+<img src="clock-closed.png" width="180" alt="Closed posting window" />
+<img src="clock-open.png" width="180" alt="Open posting window" />
+<img src="composer.png" width="180" alt="Wish composer" />
+</p>
+<p align="center">
+<img src="feed.png" width="180" alt="Daily wishes feed" />
+<img src="journal.png" width="180" alt="Personal wish journal" />
+</p>
+
+
 **[Try the live interactive demo](https://aristostheo.github.io/eleven11/)** — original app screens, fictional data, no account required.
 
 A mobile social journaling app built with React Native, Expo, TypeScript and Firebase. Capture a private wish or share anonymously during a 90-second window at 11:11 AM or PM.
